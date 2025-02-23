@@ -32,7 +32,7 @@ public class TypeTemplateProcessorPlugin implements Plugin<Project> {
     private TemplateProcessorSpec registerExtension(final Project project) {
         final TemplateProcessorSpec spec =
                 project.getExtensions()
-                        .create("templateProcessor", TemplateProcessorSpec.class, project);
+                        .create("template_processor", TemplateProcessorSpec.class, project);
         spec.getGroup().convention("byte-facets");
         setConvention(project, "main", spec.getMain());
         setConvention(project, "test", spec.getTest());

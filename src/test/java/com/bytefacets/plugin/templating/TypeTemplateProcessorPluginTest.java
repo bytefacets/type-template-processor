@@ -98,7 +98,7 @@ public class TypeTemplateProcessorPluginTest {
                     id("com.bytefacets.template_processor")
                  }
                  apply(plugin = "com.bytefacets.template_processor")
-                 templateProcessor {
+                 template_processor {
                     __TEST__ {
                         excludedFiles.set(listOf("BoolExample.java"))
                     }
