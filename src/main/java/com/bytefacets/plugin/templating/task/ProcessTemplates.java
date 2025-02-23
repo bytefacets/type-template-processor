@@ -47,10 +47,9 @@ public abstract class ProcessTemplates extends DefaultTask {
         config.setDefaultEncoding("UTF-8");
         config.setTemplateExceptionHandler(TemplateExceptionHandler.RETHROW_HANDLER);
         final Set<String> excluded = Set.copyOf(getExcludedFiles().get());
-        final KeyTemplateProcessor keyProcessor = new KeyTemplateProcessor(config, excluded);
-        final KeyValueTemplateProcessor keyValueProcessor =
-                new KeyValueTemplateProcessor(config, excluded);
-        final AllTypesTemplateProcessor allTypesProcessor = new AllTypesTemplateProcessor(config);
+        final var keyProcessor = new KeyTemplateProcessor(getLogger(), config, excluded);
+        final var keyValueProcessor = new KeyValueTemplateProcessor(getLogger(), config, excluded);
+        final var allTypesProcessor = new AllTypesTemplateProcessor(getLogger(), config);
         final File targetDir = getOutputDirectory().getAsFile().get();
         getTemplateFiles()
                 .forEach(

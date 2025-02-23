@@ -10,6 +10,8 @@ import freemarker.template.SimpleHash;
 import freemarker.template.Template;
 import freemarker.template.TemplateHashModel;
 import freemarker.template.TemplateModelException;
+import org.gradle.api.logging.Logger;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
@@ -17,6 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 final class AllTypesTemplateProcessor {
+    private final Logger logger;
     private final Configuration config;
     private static final DefaultObjectWrapper wrapper;
 
@@ -29,7 +32,8 @@ final class AllTypesTemplateProcessor {
         wrapper = builder.build();
     }
 
-    AllTypesTemplateProcessor(final Configuration config) {
+    AllTypesTemplateProcessor(final Logger logger, final Configuration config) {
+        this.logger = requireNonNull(logger, "logger");
         this.config = requireNonNull(config, "config");
     }
 
@@ -39,7 +43,7 @@ final class AllTypesTemplateProcessor {
         try {
             config.setDirectoryForTemplateLoading(templateFile.getParentFile());
             final Template template = config.getTemplate(templateFile.getName());
-            final File resultParent = FileHelper.targetParentDir(templateFile, targetDir);
+            final File resultParent = FileHelper.targetParentDir(logger, templateFile, targetDir);
             resultParent.mkdirs();
             final File resultFile = new File(resultParent, targetFileName(templateFile));
             process(template, resultFile);

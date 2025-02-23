@@ -9,7 +9,7 @@ plugins {
 
 gradle.startParameter.showStacktrace = ShowStacktrace.ALWAYS
 
-project.version = "0.0.1" //scmVersion.version
+project.version = "0.0.3" //scmVersion.version
 //project.version = scmVersion.version
 
 apply(plugin = "idea")
@@ -19,7 +19,16 @@ apply(plugin = "com.diffplug.spotless")
 apply(plugin = "com.github.spotbugs")
 apply(plugin = "maven-publish")
 
-group = "com.bytefacets.${rootProject.name}"
+group = "com.bytefacets"
+
+gradlePlugin {
+    plugins {
+        create("template_processor") {
+            id = "com.bytefacets.template_processor"
+            implementationClass = "com.bytefacets.plugin.templating.TypeTemplateProcessorPlugin"
+        }
+    }
+}
 
 java {
     withSourcesJar()
@@ -72,7 +81,7 @@ dependencies {
     implementation("com.github.spotbugs:spotbugs-annotations:${findbugsVersion}")
     implementation("org.freemarker:freemarker:2.3.32")
     compileOnly("org.gradle:gradle-tooling-api:3.0")
-    runtimeOnly("org.gradle:gradle-core:3.0")
+    //runtimeOnly("org.gradle:gradle-core:3.0")
 
     testImplementation(gradleTestKit())
     testImplementation("org.gradle:gradle-tooling-api:3.0")

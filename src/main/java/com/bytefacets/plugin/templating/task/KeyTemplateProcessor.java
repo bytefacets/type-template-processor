@@ -8,6 +8,8 @@ import static java.util.Objects.requireNonNullElse;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
+import org.gradle.api.logging.Logger;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
@@ -16,10 +18,12 @@ import java.util.Arrays;
 import java.util.Set;
 
 final class KeyTemplateProcessor {
+    private final Logger logger;
     private final Configuration config;
     private final Set<String> excludedFileNames;
 
-    KeyTemplateProcessor(final Configuration config, final Set<String> excludedFileNames) {
+    KeyTemplateProcessor(final Logger logger, final Configuration config, final Set<String> excludedFileNames) {
+        this.logger = requireNonNull(logger, "logger");
         this.config = requireNonNull(config, "config");
         this.excludedFileNames = requireNonNullElse(excludedFileNames, Set.of());
     }
@@ -29,7 +33,7 @@ final class KeyTemplateProcessor {
         try {
             config.setDirectoryForTemplateLoading(templateFile.getParentFile());
             final Template template = config.getTemplate(templateFile.getName());
-            final File resultParent = targetParentDir(templateFile, targetDir);
+            final File resultParent = targetParentDir(logger, templateFile, targetDir);
             resultParent.mkdirs();
 
             Arrays.stream(PhiloType.values())

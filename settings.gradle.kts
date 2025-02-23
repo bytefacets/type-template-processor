@@ -1,4 +1,4 @@
-rootProject.name = "com.bytefacets.plugin"
+rootProject.name = "template-processor"
 
 pluginManagement {
     repositories {

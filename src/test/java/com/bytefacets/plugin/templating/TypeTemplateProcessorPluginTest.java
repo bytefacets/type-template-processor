@@ -62,9 +62,9 @@ public class TypeTemplateProcessorPluginTest {
         final String content =
                 """
                  plugins {
-                    id("com.bytefacets.template-processor")
+                    id("com.bytefacets.template_processor")
                  }
-                 apply(plugin = "com.bytefacets.template-processor")
+                 apply(plugin = "com.bytefacets.template_processor")
          """;
         write(content, buildFile);
         final var env = createTemplates("main");
@@ -95,9 +95,9 @@ public class TypeTemplateProcessorPluginTest {
         final String content =
                 """
                  plugins {
-                    id("com.bytefacets.template-processor")
+                    id("com.bytefacets.template_processor")
                  }
-                 apply(plugin = "com.bytefacets.template-processor")
+                 apply(plugin = "com.bytefacets.template_processor")
                  templateProcessor {
                     __TEST__ {
                         excludedFiles.set(listOf("BoolExample.java"))
