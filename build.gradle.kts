@@ -9,7 +9,8 @@ plugins {
 
 gradle.startParameter.showStacktrace = ShowStacktrace.ALWAYS
 
-project.version = scmVersion.version
+project.version = "0.0.1" //scmVersion.version
+//project.version = scmVersion.version
 
 apply(plugin = "idea")
 apply(plugin = "java")
@@ -49,8 +50,8 @@ sourceSets {
 extra.apply {
     set("guavaVersion", "31.0.1-jre")
     set("jacksonVersion", "2.18.2")
-    set("spotbugsVersion", "4.7.3")
-    set("findbugsVersion", "4.8.6")
+    set("spotbugsVersion", "4.8.6")
+    set("findbugsVersion", "4.7.3")
     set("log4jVersion", "2.17.0")
     set("jsonSchemaVersion", "1.0.39")
     set("testFxJunitVersion", "4.0.16-alpha")
@@ -144,6 +145,7 @@ tasks.jar {
 configure<PublishingExtension> {
     publications {
         repositories {
+            mavenLocal()
             maven {
                 name = "GitHubPackages"
                 url = uri("https://maven.pkg.github.com/byte-facets/template-processor-plugin")
@@ -153,11 +155,9 @@ configure<PublishingExtension> {
                 }
             }
         }
-        create<MavenPublication>("maven") {
-            from(components["java"])
-            groupId = "com.bytefacets"
-            artifactId = "${rootProject.name}-${project.name}"
-        }
+//        create<MavenPublication>("maven") {
+//            from(components["java"])
+//        }
     }
 }
 

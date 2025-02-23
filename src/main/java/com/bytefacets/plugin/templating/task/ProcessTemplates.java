@@ -1,5 +1,6 @@
 package com.bytefacets.plugin.templating.task;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import freemarker.template.Configuration;
 import freemarker.template.TemplateExceptionHandler;
 import java.io.File;
@@ -20,14 +21,15 @@ public abstract class ProcessTemplates extends DefaultTask {
     @InputFiles
     public abstract ConfigurableFileCollection getTemplateFiles();
 
-    public void templateFiles(FileCollection sourceFiles) {
+    public void templateFiles(final FileCollection sourceFiles) {
         getTemplateFiles().from(sourceFiles);
     }
 
     @InputDirectory
     public abstract DirectoryProperty getOutputDirectory();
 
-    public void outputDirectory(File dir) {
+    @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_BAD_PRACTICE")
+    public void outputDirectory(final File dir) {
         dir.mkdirs();
         getOutputDirectory().set(dir);
     }

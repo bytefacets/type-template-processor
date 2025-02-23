@@ -24,7 +24,7 @@ public enum PhiloType {
     private static final DefaultObjectWrapper wrapper;
 
     static {
-        DefaultObjectWrapperBuilder builder =
+        final DefaultObjectWrapperBuilder builder =
                 new DefaultObjectWrapperBuilder(Configuration.VERSION_2_3_21);
         // Set desired BeansWrapper configuration properties:
         builder.setUseModelCache(true);
@@ -120,7 +120,7 @@ public enum PhiloType {
         return equals(Generic) ? "(" + name + "[])" : "";
     }
 
-    private String toType(String name, String genericName) {
+    private String toType(final String name, final String genericName) {
         return switch (name) {
             case "Bool" -> "boolean";
             case "String" -> "String";
@@ -129,7 +129,7 @@ public enum PhiloType {
         };
     }
 
-    private String toArrayType(String name) {
+    private String toArrayType(final String name) {
         return switch (name) {
             case "Bool" -> "boolean";
             case "String" -> "String";
@@ -153,6 +153,8 @@ public enum PhiloType {
         try {
             hash.put("keyType", wrapper.wrap(key));
             hash.put("valueType", wrapper.wrap(val));
+            hash.put("key", wrapper.wrap(TypeWrapper.keyType(key)));
+            hash.put("value", wrapper.wrap(TypeWrapper.valueType(val)));
             if (key.isGeneric() && val.isGeneric()) {
                 hash.put("generics", "<K, V>");
                 hash.put("instanceGenerics", "<Object, Object>");

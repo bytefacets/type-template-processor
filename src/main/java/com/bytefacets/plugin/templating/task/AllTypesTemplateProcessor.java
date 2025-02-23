@@ -2,6 +2,7 @@ package com.bytefacets.plugin.templating.task;
 
 import static java.util.Objects.requireNonNull;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import freemarker.template.Configuration;
 import freemarker.template.DefaultObjectWrapper;
 import freemarker.template.DefaultObjectWrapperBuilder;
@@ -12,6 +13,7 @@ import freemarker.template.TemplateModelException;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 final class AllTypesTemplateProcessor {
@@ -19,7 +21,7 @@ final class AllTypesTemplateProcessor {
     private static final DefaultObjectWrapper wrapper;
 
     static {
-        DefaultObjectWrapperBuilder builder =
+        final DefaultObjectWrapperBuilder builder =
                 new DefaultObjectWrapperBuilder(Configuration.VERSION_2_3_21);
         // Set desired BeansWrapper configuration properties:
         builder.setUseModelCache(true);
@@ -31,11 +33,13 @@ final class AllTypesTemplateProcessor {
         this.config = requireNonNull(config, "config");
     }
 
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    @SuppressFBWarnings("RV_RETURN_VALUE_IGNORED_BAD_PRACTICE")
     void processTemplateFile(final File templateFile, final File targetDir) {
         try {
             config.setDirectoryForTemplateLoading(templateFile.getParentFile());
             final Template template = config.getTemplate(templateFile.getName());
-            final File resultParent = computeTargetSubDir(templateFile, targetDir);
+            final File resultParent = FileHelper.targetParentDir(templateFile, targetDir);
             resultParent.mkdirs();
             final File resultFile = new File(resultParent, targetFileName(templateFile));
             process(template, resultFile);
@@ -48,8 +52,8 @@ final class AllTypesTemplateProcessor {
         return templateFile.getName().replaceFirst("AllTypes_", "").replace(".ftl", ".java");
     }
 
-    private void process(final Template template, File resultFile) {
-        try (Writer out = new FileWriter(resultFile)) {
+    private void process(final Template template, final File resultFile) {
+        try (Writer out = new FileWriter(resultFile, StandardCharsets.UTF_8)) {
             template.process(createTemplateData(), out);
             out.write(System.lineSeparator());
         } catch (Exception ex) {
@@ -65,11 +69,5 @@ final class AllTypesTemplateProcessor {
             throw new RuntimeException(e);
         }
         return hash;
-    }
-
-    private File computeTargetSubDir(File templateFile, File targetDir) {
-        String parentPath = templateFile.getParent();
-        String subDir = parentPath.substring(parentPath.lastIndexOf("com/bytefacets"));
-        return new File(targetDir, subDir);
     }
 }
