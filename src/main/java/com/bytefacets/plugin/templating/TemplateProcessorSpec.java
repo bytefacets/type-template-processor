@@ -1,26 +1,44 @@
 package com.bytefacets.plugin.templating;
 
-
-import org.gradle.api.plugins.ExtensionAware;
+import org.gradle.api.Project;
 import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Input;
-import org.gradle.api.tasks.Nested;
 
-public abstract class TemplateProcessorSpec implements ExtensionAware {
+public class TemplateProcessorSpec {
+
+    private final Property<String> group;
+    private final TemplateScopeSpec main;
+    private final TemplateScopeSpec test;
+    private final TemplateScopeSpec testFixtures;
+
+    public TemplateProcessorSpec(final Project project) {
+        this.group = project.getObjects().property(String.class);
+        this.main = project.getObjects().newInstance(TemplateScopeSpec.class);
+        this.test = project.getObjects().newInstance(TemplateScopeSpec.class);
+        this.testFixtures = project.getObjects().newInstance(TemplateScopeSpec.class);
+        project.getExtensions().add("main", main);
+        project.getExtensions().add("test", test);
+        project.getExtensions().add("testFixtures", testFixtures);
+    }
 
     @Input
-    public abstract Property<String> getGroup();
+    public Property<String> getGroup() {
+        return group;
+    }
 
     public void group(final String group) {
         getGroup().set(group);
     }
 
-    @Nested
-    public abstract TemplateScopeSpec getMain();
+    public TemplateScopeSpec getMain() {
+        return main;
+    }
 
-    @Nested
-    public abstract TemplateScopeSpec getTest();
+    public TemplateScopeSpec getTest() {
+        return test;
+    }
 
-    @Nested
-    public abstract TemplateScopeSpec getTestFixtures();
+    public TemplateScopeSpec getTestFixtures() {
+        return testFixtures;
+    }
 }

@@ -1,6 +1,5 @@
 package com.bytefacets.plugin.templating.task;
 
-
 import freemarker.template.Configuration;
 import freemarker.template.DefaultObjectWrapper;
 import freemarker.template.DefaultObjectWrapperBuilder;
@@ -75,6 +74,7 @@ public enum PhiloType {
     public String getKeyArrayCast() {
         return genericArrayCast("K");
     }
+
     // when-key ---------------------------------
 
     // when-value ---------------------------------
@@ -93,6 +93,7 @@ public enum PhiloType {
     public String getValueArrayCast() {
         return genericArrayCast("V");
     }
+
     // when-value ---------------------------------
 
     public boolean isGeneric() {

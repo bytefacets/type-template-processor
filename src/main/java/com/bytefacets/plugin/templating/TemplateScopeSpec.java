@@ -1,19 +1,42 @@
 package com.bytefacets.plugin.templating;
 
+import java.io.File;
+import java.util.List;
+import javax.inject.Inject;
 import org.gradle.api.file.ConfigurableFileCollection;
 import org.gradle.api.file.DirectoryProperty;
 import org.gradle.api.file.FileCollection;
-import org.gradle.api.provider.Property;
+import org.gradle.api.model.ObjectFactory;
+import org.gradle.api.provider.ListProperty;
 import org.gradle.api.tasks.Input;
 import org.gradle.api.tasks.InputDirectory;
 import org.gradle.api.tasks.InputFiles;
 
-import java.io.File;
+public class TemplateScopeSpec {
+    private final DirectoryProperty outputDirectory;
+    private final ListProperty<String> excludedFiles;
+    private final ConfigurableFileCollection templateFiles;
 
-public abstract class TemplateScopeSpec {
+    @Inject
+    public TemplateScopeSpec(final ObjectFactory objectFactory) {
+        this.outputDirectory = objectFactory.directoryProperty();
+        this.excludedFiles = objectFactory.listProperty(String.class);
+        this.templateFiles = objectFactory.fileCollection();
+    }
 
     @InputDirectory
-    public abstract DirectoryProperty getOutputDirectory();
+    public DirectoryProperty getOutputDirectory() {
+        return outputDirectory;
+    }
+
+    @Input
+    public ListProperty<String> getExcludedFiles() {
+        return excludedFiles;
+    }
+
+    public void excludedFiles(final List<String> excludedFiles) {
+        getExcludedFiles().set(excludedFiles);
+    }
 
     public void outputDirectory(File dir) {
         dir.mkdirs();
@@ -21,7 +44,9 @@ public abstract class TemplateScopeSpec {
     }
 
     @InputFiles
-    public abstract ConfigurableFileCollection getTemplateFiles();
+    public ConfigurableFileCollection getTemplateFiles() {
+        return templateFiles;
+    }
 
     public void templateFiles(final FileCollection sourceFiles) {
         getTemplateFiles().from(sourceFiles);

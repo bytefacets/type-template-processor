@@ -1,23 +1,24 @@
 package com.bytefacets.plugin.templating.task;
 
+import static com.bytefacets.plugin.templating.task.PhiloType.createKeyValueTemplateData;
+import static java.util.Objects.requireNonNull;
+import static java.util.Objects.requireNonNullElse;
+
 import freemarker.template.Configuration;
 import freemarker.template.Template;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 import java.util.Arrays;
 import java.util.Set;
 
-import static com.bytefacets.plugin.templating.task.PhiloType.createKeyValueTemplateData;
-import static java.util.Objects.requireNonNull;
-
 final class KeyValueTemplateProcessor {
     private final Configuration config;
-    private final Set<String> excludedFileNames = Set.of();
+    private final Set<String> excludedFileNames;
 
-    KeyValueTemplateProcessor(final Configuration config) {
+    KeyValueTemplateProcessor(final Configuration config, final Set<String> excluded) {
         this.config = requireNonNull(config, "config");
+        this.excludedFileNames = requireNonNullElse(excluded, Set.of());
     }
 
     void processTemplateFile(final File templateFile, final File targetDir) {

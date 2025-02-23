@@ -1,5 +1,7 @@
 package com.bytefacets.plugin.templating.task;
 
+import static java.util.Objects.requireNonNull;
+
 import freemarker.template.Configuration;
 import freemarker.template.DefaultObjectWrapper;
 import freemarker.template.DefaultObjectWrapperBuilder;
@@ -7,13 +9,10 @@ import freemarker.template.SimpleHash;
 import freemarker.template.Template;
 import freemarker.template.TemplateHashModel;
 import freemarker.template.TemplateModelException;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 import java.util.List;
-
-import static java.util.Objects.requireNonNull;
 
 final class AllTypesTemplateProcessor {
     private final Configuration config;
@@ -46,10 +45,7 @@ final class AllTypesTemplateProcessor {
     }
 
     private String targetFileName(final File templateFile) {
-        return templateFile
-                .getName()
-                .replaceFirst("AllTypes_", "")
-                .replace(".ftl", ".java");
+        return templateFile.getName().replaceFirst("AllTypes_", "").replace(".ftl", ".java");
     }
 
     private void process(final Template template, File resultFile) {
@@ -76,5 +72,4 @@ final class AllTypesTemplateProcessor {
         String subDir = parentPath.substring(parentPath.lastIndexOf("com/bytefacets"));
         return new File(targetDir, subDir);
     }
-
 }

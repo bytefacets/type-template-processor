@@ -1,31 +1,23 @@
 package com.bytefacets.plugin.templating.task;
 
+import static java.util.Objects.requireNonNull;
+import static java.util.Objects.requireNonNullElse;
+
 import freemarker.template.Configuration;
 import freemarker.template.Template;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 import java.util.Arrays;
 import java.util.Set;
 
-import static java.util.Objects.requireNonNull;
-
 final class KeyTemplateProcessor {
     private final Configuration config;
-    private final Set<String> excludedFileNames =
-            Set.of(
-                    "BoolKeyedCollection.java",
-                    "BaseBoolHeap.java",
-                    "BaseBoolIndex.java",
-                    "BoolIndexedSet.java",
-                    "BoolIndexedTable.java",
-                    "BoolIndexedTableTest.java",
-                    "BoolIndexedSetTest.java",
-                    "BoolTableHandle.java", "BoolIndexedTableBuilder.java", "BoolRowInterner.java");
+    private final Set<String> excludedFileNames;
 
-    KeyTemplateProcessor(final Configuration config) {
+    KeyTemplateProcessor(final Configuration config, final Set<String> excludedFileNames) {
         this.config = requireNonNull(config, "config");
+        this.excludedFileNames = requireNonNullElse(excludedFileNames, Set.of());
     }
 
     void processTemplateFile(final File templateFile, final File targetDir) {
@@ -54,7 +46,7 @@ final class KeyTemplateProcessor {
                 .replace(".ftl", ".java");
     }
 
-    private void processType(PhiloType type, Template template, File resultFile) {
+    private void processType(final PhiloType type, final Template template, final File resultFile) {
         if (excludedFileNames.contains(resultFile.getName())) {
             return;
         }
@@ -66,7 +58,7 @@ final class KeyTemplateProcessor {
         }
     }
 
-    private File computeTargetSubDir(File templateFile, File targetDir) {
+    private File computeTargetSubDir(final File templateFile, final File targetDir) {
         String parentPath = templateFile.getParent();
         String subDir = parentPath.substring(parentPath.lastIndexOf("com/bytefacets"));
         return new File(targetDir, subDir);
