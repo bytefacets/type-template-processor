@@ -1,20 +1,20 @@
 package com.bytefacets.plugin.templating.task;
 
-import org.gradle.api.logging.Logger;
-
 import java.io.File;
 import java.nio.file.Path;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.gradle.api.logging.Logger;
 
 final class FileHelper {
     private FileHelper() {}
 
-    static File targetParentDir(final Logger logger, final File templateFile, final File outputDir) {
+    static File targetParentDir(
+            final Logger logger, final File templateFile, final File outputDir) {
         final LinkedList<String> subDir = new LinkedList<>();
         final AtomicBoolean collect = new AtomicBoolean(false);
-        templateFile.getParentFile()
+        templateFile
+                .getParentFile()
                 .toPath()
                 .iterator()
                 .forEachRemaining(
@@ -26,12 +26,15 @@ final class FileHelper {
                             }
                         });
         logger.debug("SubDir path collected from {}: {}", templateFile.getParentFile(), subDir);
-        if(subDir.isEmpty()) {
+        if (subDir.isEmpty()) {
             return outputDir;
         }
-        final File result = new File(
-                outputDir,
-                Path.of(subDir.removeFirst(), subDir.toArray(new String[0])).toFile().getPath());
+        final File result =
+                new File(
+                        outputDir,
+                        Path.of(subDir.removeFirst(), subDir.toArray(new String[0]))
+                                .toFile()
+                                .getPath());
         logger.debug("Writing files generated from {} into {}", templateFile, result);
         return result;
     }

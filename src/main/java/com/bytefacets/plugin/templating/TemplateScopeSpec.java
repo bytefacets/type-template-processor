@@ -1,10 +1,9 @@
 package com.bytefacets.plugin.templating;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.File;
 import java.util.List;
 import javax.inject.Inject;
-
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import org.gradle.api.file.ConfigurableFileCollection;
 import org.gradle.api.file.DirectoryProperty;
 import org.gradle.api.file.FileCollection;

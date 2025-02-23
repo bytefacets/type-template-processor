@@ -57,19 +57,14 @@ sourceSets {
 
 
 extra.apply {
-    set("guavaVersion", "31.0.1-jre")
-    set("jacksonVersion", "2.18.2")
     set("spotbugsVersion", "4.8.6")
     set("findbugsVersion", "4.7.3")
     set("log4jVersion", "2.17.0")
     set("jsonSchemaVersion", "1.0.39")
-    set("testFxJunitVersion", "4.0.16-alpha")
-    set("testFxMonocleVersion", "jdk-12.0.1+2")
 }
 
 val spotbugsVersion: String by extra
 val findbugsVersion: String by extra
-val guavaVersion: String by extra
 val log4jVersion : String by extra
 val junitVersion = "5.7.0"
 val hamcrestVersion = "2.2"
@@ -81,13 +76,11 @@ dependencies {
     implementation("com.github.spotbugs:spotbugs-annotations:${findbugsVersion}")
     implementation("org.freemarker:freemarker:2.3.32")
     compileOnly("org.gradle:gradle-tooling-api:3.0")
-    //runtimeOnly("org.gradle:gradle-core:3.0")
 
     testImplementation(gradleTestKit())
     testImplementation("org.gradle:gradle-tooling-api:3.0")
     testImplementation("org.mockito:mockito-junit-jupiter:${mockitoVersion}")
     testImplementation("org.hamcrest:hamcrest:${hamcrestVersion}")
-    testImplementation("com.google.guava:guava-testlib:${guavaVersion}")
     testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
     testImplementation("org.junit.jupiter:junit-jupiter-params:${junitVersion}")
     testImplementation("org.junit-pioneer:junit-pioneer:${junitPioneerVersion}")
@@ -157,7 +150,7 @@ configure<PublishingExtension> {
             mavenLocal()
             maven {
                 name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/byte-facets/template-processor-plugin")
+                url = uri("https://maven.pkg.github.com/byte-facets/type-template-processor")
                 credentials {
                     username = project.findProperty("gpr.user") as String? ?: System.getenv("USERNAME")
                     password = project.findProperty("gpr.key") as String? ?: System.getenv("TOKEN")

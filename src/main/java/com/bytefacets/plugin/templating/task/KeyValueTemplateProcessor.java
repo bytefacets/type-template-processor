@@ -9,21 +9,21 @@ import static java.util.Objects.requireNonNullElse;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
-import org.gradle.api.logging.Logger;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Set;
+import org.gradle.api.logging.Logger;
 
 final class KeyValueTemplateProcessor {
     private final Logger logger;
     private final Configuration config;
     private final Set<String> excludedFileNames;
 
-    KeyValueTemplateProcessor(final Logger logger, final Configuration config, final Set<String> excluded) {
+    KeyValueTemplateProcessor(
+            final Logger logger, final Configuration config, final Set<String> excluded) {
         this.logger = requireNonNull(logger, "logger");
         this.config = requireNonNull(config, "config");
         this.excludedFileNames = requireNonNullElse(excluded, Set.of());

@@ -10,13 +10,12 @@ import freemarker.template.SimpleHash;
 import freemarker.template.Template;
 import freemarker.template.TemplateHashModel;
 import freemarker.template.TemplateModelException;
-import org.gradle.api.logging.Logger;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import org.gradle.api.logging.Logger;
 
 final class AllTypesTemplateProcessor {
     private final Logger logger;

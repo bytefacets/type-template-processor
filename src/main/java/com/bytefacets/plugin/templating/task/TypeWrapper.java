@@ -11,7 +11,7 @@ public final class TypeWrapper {
     private TypeWrapper(final PhiloType type, final String genericParamName) {
         this.type = requireNonNull(type, "type");
 
-        if(type.equals(PhiloType.Generic)) {
+        if (type.equals(PhiloType.Generic)) {
             this.declaration = "<" + genericParamName + ">";
             this.cast = "(" + genericParamName + ")";
             this.arrayCast = "(" + genericParamName + "[])";
