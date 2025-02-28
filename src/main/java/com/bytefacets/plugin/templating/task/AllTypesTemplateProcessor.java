@@ -14,7 +14,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
+import java.util.stream.Stream;
 import org.gradle.api.logging.Logger;
 
 final class AllTypesTemplateProcessor {
@@ -67,7 +67,8 @@ final class AllTypesTemplateProcessor {
     TemplateHashModel createTemplateData() {
         final SimpleHash hash = new SimpleHash(wrapper);
         try {
-            hash.put("types", wrapper.wrap(List.of(PhiloType.values())));
+            final var types = Stream.of(PhiloType.values()).map(TypeWrapper::singleType).toList();
+            hash.put("types", wrapper.wrap(types));
         } catch (TemplateModelException e) {
             throw new RuntimeException(e);
         }

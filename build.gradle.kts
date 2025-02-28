@@ -9,8 +9,8 @@ plugins {
 
 gradle.startParameter.showStacktrace = ShowStacktrace.ALWAYS
 
-project.version = "0.0.3" //scmVersion.version
-//project.version = scmVersion.version
+//project.version = "0.0.3" //scmVersion.version
+project.version = scmVersion.version
 
 apply(plugin = "idea")
 apply(plugin = "java")
@@ -57,10 +57,8 @@ sourceSets {
 
 
 extra.apply {
-    set("spotbugsVersion", "4.8.6")
     set("findbugsVersion", "4.7.3")
-    set("log4jVersion", "2.17.0")
-    set("jsonSchemaVersion", "1.0.39")
+    set("spotbugsVersion", "4.8.6")
 }
 
 val spotbugsVersion: String by extra
@@ -68,7 +66,6 @@ val findbugsVersion: String by extra
 val log4jVersion : String by extra
 val junitVersion = "5.7.0"
 val hamcrestVersion = "2.2"
-val mockitoVersion = "3.12.4"
 val junitPioneerVersion = "0.9.0"
 
 dependencies {
@@ -79,14 +76,12 @@ dependencies {
 
     testImplementation(gradleTestKit())
     testImplementation("org.gradle:gradle-tooling-api:3.0")
-    testImplementation("org.mockito:mockito-junit-jupiter:${mockitoVersion}")
     testImplementation("org.hamcrest:hamcrest:${hamcrestVersion}")
     testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
     testImplementation("org.junit.jupiter:junit-jupiter-params:${junitVersion}")
     testImplementation("org.junit-pioneer:junit-pioneer:${junitPioneerVersion}")
 
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
-    testRuntimeOnly("org.apache.logging.log4j:log4j-slf4j-impl:${log4jVersion}")
 }
 
 tasks.compileJava {
@@ -150,16 +145,16 @@ configure<PublishingExtension> {
             mavenLocal()
             maven {
                 name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/byte-facets/type-template-processor")
+                url = uri("https://maven.pkg.github.com/bytefacets/type-template-processor")
                 credentials {
                     username = project.findProperty("gpr.user") as String? ?: System.getenv("USERNAME")
                     password = project.findProperty("gpr.key") as String? ?: System.getenv("TOKEN")
                 }
             }
         }
-//        create<MavenPublication>("maven") {
-//            from(components["java"])
-//        }
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
     }
 }
 

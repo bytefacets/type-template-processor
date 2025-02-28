@@ -141,7 +141,14 @@ public enum PhiloType {
     TemplateHashModel createTemplateData() {
         final SimpleHash hash = new SimpleHash(wrapper);
         try {
-            hash.put("type", wrapper.wrap(this));
+            hash.put("type", wrapper.wrap(TypeWrapper.singleType(this)));
+            if (isGeneric()) {
+                hash.put("generics", "<T>");
+                hash.put("instanceGenerics", "<Object>");
+            } else {
+                hash.put("generics", "");
+                hash.put("instanceGenerics", "");
+            }
         } catch (TemplateModelException e) {
             throw new RuntimeException(e);
         }

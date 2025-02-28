@@ -7,6 +7,8 @@ public final class TypeWrapper {
     private final String declaration;
     private final String cast;
     private final String arrayCast;
+    private final String javaType;
+    private final String arrayType;
 
     private TypeWrapper(final PhiloType type, final String genericParamName) {
         this.type = requireNonNull(type, "type");
@@ -15,10 +17,14 @@ public final class TypeWrapper {
             this.declaration = "<" + genericParamName + ">";
             this.cast = "(" + genericParamName + ")";
             this.arrayCast = "(" + genericParamName + "[])";
+            this.javaType = genericParamName;
+            this.arrayType = "Object";
         } else {
             this.declaration = "";
             this.cast = "";
             this.arrayCast = "";
+            this.javaType = type.getJavaType();
+            this.arrayType = type.getArrayType();
         }
     }
 
@@ -34,6 +40,18 @@ public final class TypeWrapper {
         return new TypeWrapper(type, "V");
     }
 
+    public String getName() {
+        return type.name();
+    }
+
+    public String getJavaType() {
+        return javaType;
+    }
+
+    public String getArrayType() {
+        return arrayType;
+    }
+
     public String getCast() {
         return cast;
     }
@@ -44,5 +62,9 @@ public final class TypeWrapper {
 
     public String getDeclaration() {
         return declaration;
+    }
+
+    public boolean isGeneric() {
+        return type.isGeneric();
     }
 }
