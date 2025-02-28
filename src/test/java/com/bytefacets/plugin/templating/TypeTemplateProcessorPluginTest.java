@@ -47,7 +47,7 @@ public class TypeTemplateProcessorPluginTest {
         templateDir.mkdirs();
         final String content =
                 """
-                public ${type.typeName}Example {
+                public ${type.name}Example {
                     ${type.arrayType} internal;
                 }
                 """;
