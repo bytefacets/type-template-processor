@@ -162,7 +162,7 @@ configure<PublishingExtension> {
                 }
             }
         }
-        create<MavenPublication>("maven") {
+        register<MavenPublication>("gpr") {
             from(components["java"])
         }
     }
