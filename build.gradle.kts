@@ -4,13 +4,12 @@ plugins {
     id("com.github.spotbugs") version "6.0.25"                  // https://mvnrepository.com/artifact/com.github.spotbugs/spotbugs-gradle-plugin
     id("com.diffplug.spotless") version "6.19.0"                 // https://mvnrepository.com/artifact/com.diffplug.spotless/spotless-plugin-gradle
     id("pl.allegro.tech.build.axion-release") version "1.15.4"  // https://mvnrepository.com/artifact/pl.allegro.tech.build.axion-release/pl.allegro.tech.build.axion-release.gradle.plugin?repo=gradle-plugins
-
 }
 
 gradle.startParameter.showStacktrace = ShowStacktrace.ALWAYS
 
-//project.version = "0.0.3" //scmVersion.version
-project.version = scmVersion.version
+version = scmVersion.version
+System.out.printf("VERSION '%s'%n", version)
 
 apply(plugin = "idea")
 apply(plugin = "java")
