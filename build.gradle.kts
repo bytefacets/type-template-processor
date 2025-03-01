@@ -162,7 +162,7 @@ configure<PublishingExtension> {
                 }
             }
         }
-        register<MavenPublication>("gpr") {
+        create<MavenPublication>("pluginMaven") {
             from(components["java"])
             artifactId = "${project.name}.gradle.plugin"
         }
