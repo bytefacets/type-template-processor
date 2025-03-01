@@ -164,6 +164,7 @@ configure<PublishingExtension> {
         }
         register<MavenPublication>("gpr") {
             from(components["java"])
+            artifactId = project.name
         }
     }
 }
