@@ -64,8 +64,6 @@ sourceSets {
     }
 }
 
-
-
 extra.apply {
     set("findbugsVersion", "4.7.3")
     set("spotbugsVersion", "4.8.6")
@@ -165,7 +163,7 @@ configure<PublishingExtension> {
         publications {
             register<MavenPublication>("gpr") {
                 from(components["java"])
-                artifactId = "${project.name}.gradle.plugin"
+                artifactId = "template_processor.gradle.plugin"
             }
         }
     }
