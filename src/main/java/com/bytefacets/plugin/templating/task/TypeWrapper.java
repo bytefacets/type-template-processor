@@ -4,27 +4,30 @@ import static java.util.Objects.requireNonNull;
 
 public final class TypeWrapper {
     private final PhiloType type;
-    private final String declaration;
+    private final String declaredGenerics;
     private final String cast;
     private final String arrayCast;
     private final String javaType;
     private final String arrayType;
+    private final String instanceGenerics;
 
     private TypeWrapper(final PhiloType type, final String genericParamName) {
         this.type = requireNonNull(type, "type");
 
         if (type.equals(PhiloType.Generic)) {
-            this.declaration = "<" + genericParamName + ">";
+            this.declaredGenerics = "<" + genericParamName + ">";
             this.cast = "(" + genericParamName + ")";
             this.arrayCast = "(" + genericParamName + "[])";
             this.javaType = genericParamName;
             this.arrayType = "Object";
+            this.instanceGenerics = "<Object>";
         } else {
-            this.declaration = "";
+            this.declaredGenerics = "";
             this.cast = "";
             this.arrayCast = "";
             this.javaType = type.getJavaType();
             this.arrayType = type.getArrayType();
+            this.instanceGenerics = "";
         }
     }
 
@@ -61,7 +64,15 @@ public final class TypeWrapper {
     }
 
     public String getDeclaration() {
-        return declaration;
+        return declaredGenerics;
+    }
+
+    public String getInstanceGenerics() {
+        return instanceGenerics;
+    }
+
+    public String getDeclaredGenerics() {
+        return declaredGenerics;
     }
 
     public boolean isGeneric() {

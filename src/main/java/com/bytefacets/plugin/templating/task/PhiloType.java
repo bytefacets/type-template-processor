@@ -144,9 +144,11 @@ public enum PhiloType {
             hash.put("type", wrapper.wrap(TypeWrapper.singleType(this)));
             if (isGeneric()) {
                 hash.put("generics", "<T>");
+                hash.put("declaredGenerics", "<T>");
                 hash.put("instanceGenerics", "<Object>");
             } else {
                 hash.put("generics", "");
+                hash.put("declaredGenerics", "");
                 hash.put("instanceGenerics", "");
             }
         } catch (TemplateModelException e) {
@@ -164,15 +166,19 @@ public enum PhiloType {
             hash.put("value", wrapper.wrap(TypeWrapper.valueType(val)));
             if (key.isGeneric() && val.isGeneric()) {
                 hash.put("generics", "<K, V>");
+                hash.put("declaredGenerics", "<K, V>");
                 hash.put("instanceGenerics", "<Object, Object>");
             } else if (key.isGeneric()) {
                 hash.put("generics", "<K>");
+                hash.put("declaredGenerics", "<K>");
                 hash.put("instanceGenerics", "<Object>");
             } else if (val.isGeneric()) {
                 hash.put("generics", "<V>");
+                hash.put("declaredGenerics", "<V>");
                 hash.put("instanceGenerics", "<Object>");
             } else {
                 hash.put("generics", "");
+                hash.put("declaredGenerics", "");
                 hash.put("instanceGenerics", "");
             }
         } catch (TemplateModelException e) {
