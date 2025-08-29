@@ -67,7 +67,7 @@ final class AllTypesTemplateProcessor {
     TemplateHashModel createTemplateData() {
         final SimpleHash hash = new SimpleHash(wrapper);
         try {
-            final var types = Stream.of(PhiloType.values()).map(TypeWrapper::singleType).toList();
+            final var types = Stream.of(TypeDef.values()).map(TypeWrapper::singleType).toList();
             hash.put("types", wrapper.wrap(types));
         } catch (TemplateModelException e) {
             throw new RuntimeException(e);

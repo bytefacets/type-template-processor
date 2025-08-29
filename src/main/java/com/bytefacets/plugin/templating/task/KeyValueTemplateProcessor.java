@@ -2,7 +2,7 @@ package com.bytefacets.plugin.templating.task;
 
 import static com.bytefacets.plugin.templating.task.FileHelper.targetFileName;
 import static com.bytefacets.plugin.templating.task.FileHelper.targetParentDir;
-import static com.bytefacets.plugin.templating.task.PhiloType.createKeyValueTemplateData;
+import static com.bytefacets.plugin.templating.task.TypeDef.createKeyValueTemplateData;
 import static java.util.Objects.requireNonNull;
 import static java.util.Objects.requireNonNullElse;
 
@@ -37,8 +37,8 @@ final class KeyValueTemplateProcessor {
             final File resultParent = targetParentDir(logger, templateFile, targetDir);
             resultParent.mkdirs();
 
-            Arrays.stream(PhiloType.values())
-                    .filter(type -> !type.equals(PhiloType.Bool))
+            Arrays.stream(TypeDef.values())
+                    .filter(type -> !type.equals(TypeDef.Bool))
                     .forEach(
                             keyType -> {
                                 processTemplateKeys(keyType, template, resultParent, templateFile);
@@ -49,11 +49,11 @@ final class KeyValueTemplateProcessor {
     }
 
     private void processTemplateKeys(
-            final PhiloType keyType,
+            final TypeDef keyType,
             final Template template,
             final File resultParent,
             final File templateFile) {
-        Arrays.stream(PhiloType.values())
+        Arrays.stream(TypeDef.values())
                 .forEach(
                         valueType -> {
                             final File resultFile =
@@ -65,8 +65,8 @@ final class KeyValueTemplateProcessor {
     }
 
     private void processType(
-            final PhiloType keyType,
-            final PhiloType valueType,
+            final TypeDef keyType,
+            final TypeDef valueType,
             final Template template,
             final File resultFile) {
         if (excludedFileNames.contains(resultFile.getName())) {

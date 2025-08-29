@@ -5,21 +5,12 @@ plugins {
     `java-gradle-plugin`
     id("com.github.spotbugs") version "6.0.25"                  // https://mvnrepository.com/artifact/com.github.spotbugs/spotbugs-gradle-plugin
     id("com.diffplug.spotless") version "6.19.0"                 // https://mvnrepository.com/artifact/com.diffplug.spotless/spotless-plugin-gradle
+    id("com.gradle.plugin-publish") version "1.3.1"
 }
 
 gradle.startParameter.showStacktrace = ShowStacktrace.ALWAYS
 
-fun getVersionFromGit(): String {
-    val stdout = ByteArrayOutputStream()
-    exec {
-        commandLine("git", "describe", "--tags", "--always", "--dirty")
-        standardOutput = stdout
-    }
-    return stdout.toString().trim().replace("v", "")
-        .replace("dirty", "SNAPSHOT")
-}
-
-version = getVersionFromGit()
+project.version = System.getenv("GIT_TAG") ?: "0.0.1-SNAPSHOT"
 System.out.printf("VERSION '%s'%n", version)
 
 apply(plugin = "idea")
@@ -32,10 +23,15 @@ apply(plugin = "maven-publish")
 group = "com.bytefacets"
 
 gradlePlugin {
+    website.set("https://github.com/bytefacets/type-template-processor")
+    vcsUrl.set("https://github.com/bytefacets/type-template-processor")
     plugins {
         create("template_processor") {
             id = "com.bytefacets.template_processor"
             implementationClass = "com.bytefacets.plugin.templating.TypeTemplateProcessorPlugin"
+            displayName = "Byte Facets Type Template Plugin"
+            description = "Generate primitive and other typed java source from freemarker templates"
+            tags.set(listOf("java", "template", "primitive", "collections", "freemarker"))
         }
     }
 }
@@ -155,8 +151,8 @@ configure<PublishingExtension> {
                 name = "GitHubPackages"
                 url = uri("https://maven.pkg.github.com/bytefacets/type-template-processor")
                 credentials {
-                    username = project.findProperty("gpr.user") as String? ?: System.getenv("USERNAME")
-                    password = project.findProperty("gpr.key") as String? ?: System.getenv("TOKEN")
+                    username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
+                    password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
                 }
             }
         }

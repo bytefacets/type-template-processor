@@ -39,7 +39,7 @@ final class FileHelper {
         return result;
     }
 
-    static String targetFileName(final File templateFile, final PhiloType type) {
+    static String targetFileName(final File templateFile, final TypeDef type) {
         return templateFile
                 .getName()
                 .replaceFirst("Key", type.getTypeName())
@@ -47,7 +47,7 @@ final class FileHelper {
     }
 
     static String targetFileName(
-            final File templateFile, final PhiloType keyType, final PhiloType valueType) {
+            final File templateFile, final TypeDef keyType, final TypeDef valueType) {
         return templateFile
                 .getName()
                 .replaceFirst("Key", keyType.getTypeName())

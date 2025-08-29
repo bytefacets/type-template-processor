@@ -3,7 +3,7 @@ package com.bytefacets.plugin.templating.task;
 import static java.util.Objects.requireNonNull;
 
 public final class TypeWrapper {
-    private final PhiloType type;
+    private final TypeDef type;
     private final String declaredGenerics;
     private final String cast;
     private final String arrayCast;
@@ -11,10 +11,10 @@ public final class TypeWrapper {
     private final String arrayType;
     private final String instanceGenerics;
 
-    private TypeWrapper(final PhiloType type, final String genericParamName) {
+    private TypeWrapper(final TypeDef type, final String genericParamName) {
         this.type = requireNonNull(type, "type");
 
-        if (type.equals(PhiloType.Generic)) {
+        if (type.equals(TypeDef.Generic)) {
             this.declaredGenerics = "<" + genericParamName + ">";
             this.cast = "(" + genericParamName + ")";
             this.arrayCast = "(" + genericParamName + "[])";
@@ -31,15 +31,15 @@ public final class TypeWrapper {
         }
     }
 
-    static TypeWrapper singleType(final PhiloType type) {
+    static TypeWrapper singleType(final TypeDef type) {
         return new TypeWrapper(type, "T");
     }
 
-    static TypeWrapper keyType(final PhiloType type) {
+    static TypeWrapper keyType(final TypeDef type) {
         return new TypeWrapper(type, "K");
     }
 
-    static TypeWrapper valueType(final PhiloType type) {
+    static TypeWrapper valueType(final TypeDef type) {
         return new TypeWrapper(type, "V");
     }
 

@@ -5,7 +5,7 @@ import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 
-import com.bytefacets.plugin.templating.task.PhiloType;
+import com.bytefacets.plugin.templating.task.TypeDef;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -79,7 +79,7 @@ public class TypeTemplateProcessorPluginTest {
         assertThat(result.getOutput(), containsString(" "));
         final List<File> files = new ArrayList<>();
         env.iterateGenerated(files::add);
-        assertThat(files, hasSize(PhiloType.values().length));
+        assertThat(files, hasSize(TypeDef.values().length));
         assertThat(files, containsInAnyOrder(env.expectedExcept()));
     }
 
@@ -118,8 +118,8 @@ public class TypeTemplateProcessorPluginTest {
         assertThat(result.getOutput(), containsString(" "));
         final List<File> files = new ArrayList<>();
         env.iterateGenerated(files::add);
-        assertThat(files, hasSize(PhiloType.values().length - 1));
-        assertThat(files, containsInAnyOrder(env.expectedExcept(PhiloType.Bool)));
+        assertThat(files, hasSize(TypeDef.values().length - 1));
+        assertThat(files, containsInAnyOrder(env.expectedExcept(TypeDef.Bool)));
     }
 
     private void write(final String content, final File file) {
@@ -132,13 +132,13 @@ public class TypeTemplateProcessorPluginTest {
 
     private record Env(File templateDir, File generatedDir) {
 
-        File expected(final PhiloType type) {
+        File expected(final TypeDef type) {
             return new File(
                     generatedDir, "com/bytefacets/test/" + type.getTypeName() + "Example.java");
         }
 
-        Object[] expectedExcept(final PhiloType... excluded) {
-            return Stream.of(PhiloType.values())
+        Object[] expectedExcept(final TypeDef... excluded) {
+            return Stream.of(TypeDef.values())
                     .filter(type -> !Set.of(excluded).contains(type))
                     .map(this::expected)
                     .toArray();
