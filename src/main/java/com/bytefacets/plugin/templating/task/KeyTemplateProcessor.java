@@ -36,7 +36,7 @@ final class KeyTemplateProcessor {
             final File resultParent = targetParentDir(logger, templateFile, targetDir);
             resultParent.mkdirs();
 
-            Arrays.stream(PhiloType.values())
+            Arrays.stream(TypeDef.values())
                     .forEach(
                             type -> {
                                 final File resultFile =
@@ -48,7 +48,7 @@ final class KeyTemplateProcessor {
         }
     }
 
-    private void processType(final PhiloType type, final Template template, final File resultFile) {
+    private void processType(final TypeDef type, final Template template, final File resultFile) {
         if (excludedFileNames.contains(resultFile.getName())) {
             return;
         }

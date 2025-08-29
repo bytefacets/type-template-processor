@@ -7,7 +7,7 @@ import freemarker.template.SimpleHash;
 import freemarker.template.TemplateHashModel;
 import freemarker.template.TemplateModelException;
 
-public enum PhiloType {
+public enum TypeDef {
     Bool,
     Byte,
     Char,
@@ -32,92 +32,25 @@ public enum PhiloType {
         wrapper = builder.build();
     }
 
-    PhiloType() {
+    TypeDef() {
         this.javaType = toType(name(), "T");
         this.arrayType = toArrayType(name());
     }
 
-    // freemarker bean compatible
     public String getTypeName() {
         return name();
     }
 
-    public String getJavaType() {
+    String getJavaType() {
         return javaType;
     }
 
-    public String getArrayType() {
+    String getArrayType() {
         return arrayType;
     }
 
-    public String getCast() {
-        return genericCast("T");
-    }
-
-    public String getArrayCast() {
-        return genericArrayCast("T");
-    }
-
-    // when-key ---------------------------------
-    public String getKeyCast() {
-        return genericCast("K");
-    }
-
-    public String getKeyType() {
-        return toType(name(), "K");
-    }
-
-    public String getKeyTypeParam() {
-        return genericParam("K");
-    }
-
-    public String getKeyArrayCast() {
-        return genericArrayCast("K");
-    }
-
-    // when-key ---------------------------------
-
-    // when-value ---------------------------------
-    public String getValueCast() {
-        return genericCast("V");
-    }
-
-    public String getValueType() {
-        return toType(name(), "V");
-    }
-
-    public String getValueTypeParam() {
-        return genericParam("V");
-    }
-
-    public String getValueArrayCast() {
-        return genericArrayCast("V");
-    }
-
-    // when-value ---------------------------------
-
     public boolean isGeneric() {
         return equals(Generic);
-    }
-
-    public String getMaybeDeclaredGeneric() {
-        return equals(Generic) ? "<Object>" : "";
-    }
-
-    public String getTypeParam() {
-        return genericParam("T");
-    }
-
-    private String genericParam(final String name) {
-        return equals(Generic) ? "<" + name + ">" : "";
-    }
-
-    private String genericCast(final String name) {
-        return equals(Generic) ? "(" + name + ")" : "";
-    }
-
-    private String genericArrayCast(final String name) {
-        return equals(Generic) ? "(" + name + "[])" : "";
     }
 
     private String toType(final String name, final String genericName) {
@@ -157,11 +90,9 @@ public enum PhiloType {
         return hash;
     }
 
-    static TemplateHashModel createKeyValueTemplateData(final PhiloType key, final PhiloType val) {
+    static TemplateHashModel createKeyValueTemplateData(final TypeDef key, final TypeDef val) {
         final SimpleHash hash = new SimpleHash(wrapper);
         try {
-            hash.put("keyType", wrapper.wrap(key));
-            hash.put("valueType", wrapper.wrap(val));
             hash.put("key", wrapper.wrap(TypeWrapper.keyType(key)));
             hash.put("value", wrapper.wrap(TypeWrapper.valueType(val)));
             if (key.isGeneric() && val.isGeneric()) {
