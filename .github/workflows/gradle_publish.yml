@@ -10,6 +10,12 @@ name: Gradle Publish
 on:
   release:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Name of the person running the workflow"
+        required: false
+        default: "Anonymous"
 
 jobs:
   build:
